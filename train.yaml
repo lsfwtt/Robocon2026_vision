@@ -1,0 +1,32 @@
+mode: train
+data: data.yaml
+model: yolo11s.pt
+
+epochs: 100
+patience: 100
+batch: 32
+time: Null
+imgsz: 640
+save: True 
+save_period: 10
+resume: False
+device: 0
+workers: 6
+optimizer: auto
+cos_lr: True
+lr0: 0.01
+
+hsv_h: 0.1
+hsv_s: 0.5
+hsv_v: 0.5
+degrees: 180
+translate: 0.1
+scale: 0.5
+shear: 10
+perspective: 0.0005
+flipud: 0.0
+fliplr: 0.0
+bgr: 0.5
+mosaic: 0.0
+mixup: 0.0
+cutmix: 0.0
