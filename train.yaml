@@ -2,19 +2,27 @@ mode: train
 data: data.yaml
 model: yolo11s.pt
 
-epochs: 100
-patience: 100
-batch: 32
+epochs: 150
+patience: 10
+batch: 64
 time: Null
-imgsz: 640
-save: True 
+imgsz: 960
+save: True
 save_period: 10
 resume: False
-device: 0
-workers: 6
+cache: disk
+device: [1, 3]
+workers: 8
+project: /data/wmx/runs/Robocon
+name: yolov11s_960_b64_ep150_lrcos_decay001_warmup5_dropout2_
 optimizer: auto
+amp: True
+lr0: 0.005
 cos_lr: True
-lr0: 0.01
+weight_decay: 0.001
+warmup_epochs: 5.0
+dropout: 0.2
+plots: True
 
 hsv_h: 0.1
 hsv_s: 0.5
@@ -27,6 +35,6 @@ perspective: 0.0005
 flipud: 0.0
 fliplr: 0.0
 bgr: 0.5
-mosaic: 0.0
-mixup: 0.0
-cutmix: 0.0
+mosaic: 0.3
+mixup: 0.3
+cutmix: 0.2
