@@ -5,6 +5,7 @@ from ultralytics.models.yolo.detect import DetectionTrainer
 import yaml
 
 from utils.augmentation import RandomSpots
+from utils.augmentation import RandomNoise
 
 OWN_AUGMENT_PATH = 'own_augment.yaml'
 
@@ -19,6 +20,7 @@ class CustomizedDataset(YOLODataset):
         with open(OWN_AUGMENT_PATH, 'r', encoding='utf-8') as yaml_file:
             config = yaml.safe_load(yaml_file)
         self.spots_cfg = config.get("spots", {})
+        self.noise_cfg = config.get("noise", {})
 
     def build_transforms(self, hyp: dict | None = None) -> Compose:
         """Build and append transforms to the list.
@@ -35,6 +37,8 @@ class CustomizedDataset(YOLODataset):
             hyp.cutmix = hyp.cutmix if self.augment and not self.rect else 0.0
             transforms = v8_transforms(self, self.imgsz, hyp)
             transforms.append(RandomSpots(**self.spots_cfg))
+            transforms.append(RandomNoise(**self.noise_cfg))
+
         else:
             transforms = Compose([LetterBox(new_shape=(self.imgsz, self.imgsz), scaleup=False)])
         transforms.append(
