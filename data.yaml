@@ -1,4 +1,4 @@
-path: /home/lsfwtt/Robocon2026/datasets/datasets_checked/
+path: /home/wanmingxuan/datasets/Robocon/
 train: images/train/
 val: images/val/
 test: images/test/

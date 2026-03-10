@@ -1,4 +1,3 @@
-import random
 import cv2
 import numpy as np
 from typing import Any
@@ -22,7 +21,7 @@ class RandomSpots:
         self.r_max = r_max
         self.alpha_min = alpha_min
         self.alpha_max = alpha_max
-        self.blur_k = blur_k
+        self.blur_k = blur_k if blur_k % 2 == 1 else (blur_k + 1)
         self.light_prob = light_prob
         self.p = p
     
@@ -41,9 +40,7 @@ class RandomSpots:
         circles = (((xx - cx) ** 2 + (yy - cy) ** 2) <= (r ** 2)).astype(np.float32)
         mask = (circles * sign * alpha).sum(axis=0)
 
-        if blur_k % 2 == 0:
-            blur_k += 1
-        mask = cv2.GaussianBlur(mask, (blur_k, blur_k), 0).astype(np.float32)
+        mask = cv2.GaussianBlur(mask, (self.blur_k, self.blur_k), 0).astype(np.float32)
         return mask
     
     def __call__(self, labels: dict[str, Any]) -> dict[str, Any]:
